@@ -1,0 +1,54 @@
+This infrastructure is designed following AWS Well-Architected Framework principles:
+
+Reliability:
+1)Multi-AZ deployment
+2)Auto Scaling
+3)Health checks
+4)Self-healing architecture
+
+Security:
+1)No public EC2
+2)Encrypted volumes
+3)IAM least privilege
+4)HTTPS enforced
+5)Secrets not in code
+6)S3 public access blocked
+
+Performance:
+1)ALB with health checks
+2)Target tracking scaling
+3)Optimized instance type
+
+Cost Optimization:
+1)Right-sized instances
+2)Single NAT Gateway (startup stage)
+3)Budget alerts configured
+4)Future Savings Plan readiness
+
+Operational Excellence:
+1)Infrastructure as Code
+2)CloudWatch alarms
+3)Modular Terraform
+
+#estimated cost 
+
+ Service        Approx Cost        
+ -------------   --------------
+ 2 * t3.micro  =  $18                
+ ALB           =  $18                
+ NAT Gateway   =  $32                
+ EBS           =  $8                 
+ CloudWatch    =  $5                                
+ **Total**      **~$80–100/month** 
+
+Cost Optimization:
+Use Savings Plan (30–40% savings)
+Use Spot for non-critical
+Scale down at night(if less users hit)
+Use 1 NAT Gateway (if cost-sensitive)
+
+Architecture Decisions:
+Multi-AZ for HA
+Private EC2 for security
+ALB for Layer 7 routing
+ASG for scaling
